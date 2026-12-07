@@ -11,7 +11,7 @@ Image = NDArray[np.uint8] #многомерный массив NumPy
 def read_image(path: Path | str) -> Image:
     """Декодирует изобр как uint8 BGR, в том числе по пути с кириллицей."""
     path = Path(path)
-    #читаю файл в байтовый массив через path.read_bytes() и декодирую его через cv2.imdecode(). решает проблему с русс буквами в путях
+    #читаю файл в байтовый массив через path.read_bytes() и декодирую его через cv2.imdecode()
     encoded = np.frombuffer(path.read_bytes(), dtype=np.uint8)
     if encoded.size == 0:
         raise ValueError(f"Пустой файл изображения: {path}")

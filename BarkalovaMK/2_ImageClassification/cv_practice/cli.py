@@ -29,7 +29,7 @@ def cli_argument_parser(argv: Sequence[str] | None = None) -> argparse.Namespace
     shared.add_argument(
         "--model",
         type=Path,
-        default=ARTIFACTS_DIR / "model.joblib",
+        default=ARTIFACTS_DIR / "model_accuracy80.joblib",
         help="Путь к файлу модели.",
     )
     shared.add_argument(
@@ -61,8 +61,8 @@ def cli_argument_parser(argv: Sequence[str] | None = None) -> argparse.Namespace
     train.add_argument(
         "--extractor",
         choices=EXTRACTORS,
-        default="mobilenet_v3_large",
-        help="Метод извлечения дескрипторов. По умолчанию mobilenet_v3_large.",
+        default="efficientnet_b0",
+        help="Метод извлечения дескрипторов. По умолчанию efficientnet_b0.",
     )
     train.add_argument(
         "--classifier",
@@ -71,13 +71,13 @@ def cli_argument_parser(argv: Sequence[str] | None = None) -> argparse.Namespace
         help="Модель для BoW-гистограмм. По умолчанию svm.",
     )
     train.add_argument(
-        "--words", type=int, default=256, help="Размер словаря. По умолчанию 256."
+        "--words", type=int, default=1000, help="Размер словаря. По умолчанию 1000."
     )
     train.add_argument(
         "--max-descriptors",
         type=int,
-        default=24_000,
-        help="Лимит дескрипторов для K-средних. По умолчанию 24000.",
+        default=60_000,
+        help="Лимит дескрипторов для K-средних. По умолчанию 60000.",
     )
     train.add_argument(
         "--seed", type=int, default=42, help="Случайное зерно. По умолчанию 42."

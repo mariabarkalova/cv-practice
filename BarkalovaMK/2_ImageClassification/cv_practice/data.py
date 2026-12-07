@@ -8,6 +8,7 @@ from pathlib import Path
 LOGGER = logging.getLogger(__name__)
 CLASS_DIRECTORY = re.compile(r"[0-9]{2}_.+")
 IMAGE_SUFFIXES = {
+    ".webp",
     ".bmp",
     ".jpe",
     ".jpeg",
@@ -31,7 +32,7 @@ class DataLoader(ABC):
 
 
 class LandmarksDataLoader(DataLoader):
-    """Читает выборки trainval и test из набора, выданного к работе."""
+    """Читает выборки trainval и test из набора"""
 
     SOURCES = ("ExtDataset", "NNSUDataset") #папки-источника
     SPLITS = ("trainval", "test") #две выборки
@@ -57,7 +58,7 @@ class LandmarksDataLoader(DataLoader):
                 continue
             #списковые включения
             source_samples = [
-                ImageSample(path, class_path.name)
+                ImageSample(path, class_path.name) #список объектов
                 for class_path in sorted(source_path.iterdir())
                 if class_path.is_dir() and CLASS_DIRECTORY.fullmatch(class_path.name)
                 for path in sorted(class_path.rglob("*"))
