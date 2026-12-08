@@ -65,6 +65,11 @@ def cli_argument_parser(argv: Sequence[str] | None = None) -> argparse.Namespace
         help="Метод извлечения дескрипторов. По умолчанию efficientnet_b0.",
     )
     train.add_argument(
+        "--layer",
+        metavar="СЛОЙ",
+        help="Слой CNN: имя узла или номер блока features (например, features.7 или 7).",
+    )
+    train.add_argument(
         "--classifier",
         choices=CLASSIFIERS,
         default="svm",
@@ -121,6 +126,8 @@ def cli_argument_parser(argv: Sequence[str] | None = None) -> argparse.Namespace
 
     args = parser.parse_args(argv)
     if args.mode == "train":
+        if args.layer is not None and args.layer.isdecimal():
+            args.layer = f"features.{int(args.layer)}"
         if not 2 <= args.words <= args.max_descriptors:
             train.error("должно выполняться 2 <= --words <= --max-descriptors")
         if not 0 <= args.seed < 2**32:

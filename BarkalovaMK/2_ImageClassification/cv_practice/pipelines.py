@@ -1,4 +1,4 @@
-#режимы запуска
+      #режимы запуска
 import csv
 import logging
 from argparse import Namespace
@@ -35,7 +35,7 @@ def run_train(args: Namespace) -> None:
         class_count,
     )
     LOGGER.info("Извлечение дескрипторов методом %s", args.extractor)
-    extractor = FeatureExtractor.create(args.extractor, device=args.device)
+    extractor = FeatureExtractor.create(args.extractor, device=args.device, layer=args.layer)
     model = BagOfWords(extractor)
     descriptor_sets = []
 
@@ -105,14 +105,15 @@ def run_test(args: Namespace) -> None:
 
     if args.predictions:
         args.predictions.parent.mkdir(parents=True, exist_ok=True)
-        with args.predictions.open("w", encoding="utf-8", newline="") as output:
+        with args.predictions.open("w", encoding="utf-8-sig", newline="") as output:
             writer = csv.writer(output)
-            writer.writerow(("image", "label", "prediction"))
+            writer.writerow(("image", "true_label", "predicted_label", "correct"))
             writer.writerows(
                 (
-                    sample.path.relative_to(args.data).as_posix(),
+                    str(sample.path.resolve()),
                     sample.label,
                     prediction,
+                    sample.label == prediction,
                 )
                 for sample, prediction in zip(samples, predictions)
             )
